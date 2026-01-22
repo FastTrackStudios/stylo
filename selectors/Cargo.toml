@@ -22,15 +22,16 @@ to_shmem = ["dep:to_shmem", "dep:to_shmem_derive"]
 [dependencies]
 bitflags = "2"
 cssparser = "0.36"
-derive_more = { version = "2", features = ["add", "add_assign"] }
+# Using derive_more 0.99 to avoid Rust 1.92 Debug trait bound overflow issue
+derive_more = "0.99"
 rustc-hash = "2.1.1"
 log = "0.4"
 phf = "0.13"
 precomputed-hash = "0.1"
-servo_arc = { workspace = true }
+servo_arc = "0.4.3"
 smallvec = "1.0"
-to_shmem = { workspace = true, optional = true }
-to_shmem_derive = { workspace = true, optional = true }
+to_shmem = { version = "0.3.0", features = ["servo"], optional = true }
+to_shmem_derive = { version = "0.1.0", optional = true }
 new_debug_unreachable = "1"
 
 [build-dependencies]

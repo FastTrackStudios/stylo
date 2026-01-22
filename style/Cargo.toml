@@ -1,6 +1,6 @@
 [package]
 name = "stylo"
-version.workspace = true
+version = "0.10.0"
 authors = ["The Servo Project Developers"]
 license = "MPL-2.0"
 repository = "https://github.com/servo/stylo"
@@ -59,8 +59,9 @@ atomic_refcell = "0.1"
 bitflags = "2"
 byteorder = "1.0"
 cssparser = "0.36"
-derive_more = { version = "2", features = ["add", "add_assign", "deref", "deref_mut", "from"] }
-dom = { workspace = true }
+# Using derive_more 0.99 to avoid Rust 1.92 Debug trait bound overflow issue
+derive_more = "0.99"
+dom = { version = "0.10.0", package = "stylo_dom" }
 new_debug_unreachable = "1.0"
 encoding_rs = {version = "0.8", optional = true}
 euclid = "0.22"
@@ -71,7 +72,7 @@ itertools = "0.14"
 itoa = "1.0"
 lazy_static = "1"
 log = "0.4"
-malloc_size_of = { workspace = true }
+malloc_size_of = { version = "0.10.0", package = "stylo_malloc_size_of", features = ["servo"] }
 malloc_size_of_derive = "0.1"
 web_atoms = { version = "0.2.0", optional = true }
 matches = "0.1"
@@ -84,20 +85,20 @@ parking_lot = "0.12"
 precomputed-hash = "0.1.1"
 rayon = "1"
 rayon-core = "1"
-selectors = { workspace = true }
+selectors = "0.34.0"
 serde = {version = "1.0", optional = true, features = ["derive"]}
-servo_arc = { workspace = true}
-stylo_atoms = { workspace = true, optional = true}
+servo_arc = "0.4.3"
+stylo_atoms = { version = "0.10.0", optional = true}
 smallbitvec = "2.3.0"
 smallvec = "1.0"
 static_assertions = "1.1"
-static_prefs = { workspace = true}
+static_prefs = { version = "0.10.0", package = "stylo_static_prefs" }
 string_cache = { version = "0.9", optional = true }
-style_config = { workspace = true, optional = true }
-style_derive = { workspace = true }
-style_traits = { workspace = true }
-to_shmem = { workspace = true}
-to_shmem_derive = { workspace = true }
+style_config = { version = "0.10.0", package = "stylo_config", optional = true }
+style_derive = { version = "0.10.0", package = "stylo_derive" }
+style_traits = { version = "0.10.0", package = "stylo_traits", features = ["servo"] }
+to_shmem = { version = "0.3.0", features = ["servo"] }
+to_shmem_derive = "0.1.0"
 thin-vec = "0.2.1"
 uluru = "3.0"
 void = "1.0.2"
